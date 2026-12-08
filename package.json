@@ -1,0 +1,32 @@
+{
+  "name": "goradka-village-website",
+  "version": "2.0.0",
+  "description": "Goradka Village Official Website & Dynamic Admin Panel powered by Supabase and Netlify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node tests/run-tests.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "@tiptap/core": "^2.11.5",
+    "@tiptap/extension-image": "^2.11.5",
+    "@tiptap/extension-link": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "@tiptap/extension-table": "^2.11.5",
+    "@tiptap/extension-table-cell": "^2.11.5",
+    "@tiptap/extension-table-header": "^2.11.5",
+    "@tiptap/extension-table-row": "^2.11.5",
+    "@tiptap/extension-text-align": "^2.11.5",
+    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "chart.js": "^4.4.8",
+    "dompurify": "^3.2.4",
+    "lucide": "^0.475.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

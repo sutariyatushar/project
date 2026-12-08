@@ -1,8 +1,10 @@
 // ✅ AOS Init (only once)
-AOS.init({
-  duration: 1000,
-  once: true,
-});
+if (typeof AOS !== "undefined") {
+  AOS.init({
+    duration: 1000,
+    once: true,
+  });
+}
 
 // ✅ Mobile Menu Toggle/////////////////////////////////////////////////////
 function toggleMenu() {
@@ -53,7 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // start
-  showSlide(slideIndex);
+  if (slides.length > 0) {
+    showSlide(slideIndex);
+  }
 });
 
 //slideshow only for gallery /////////////////////////////////////////////////////////////////////////////////
@@ -111,7 +115,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Start slideshow once DOM is ready
-  showSlides();
+  if (slides.length > 0) {
+    showSlides();
+  }
 });
 
 // contect directory/////////////////////////////////////////////////////////////////////////////////////////////
@@ -169,6 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // On search input
+  if (!search || !contactList) return;
   search.addEventListener("keyup", function () {
     const value = this.value.toLowerCase().trim();
 
@@ -661,12 +668,14 @@ if (allEvtBtn) {
 
 
 const waveText = document.querySelector(".wave-text");
-const text = waveText.textContent;
-waveText.innerHTML = [...text]
-  .map((char, i) => {
-    return `<span style="--i:${i + 1}">${char}</span>`;
-  })
-  .join("");
+if (waveText) {
+  const text = waveText.textContent;
+  waveText.innerHTML = [...text]
+    .map((char, i) => {
+      return `<span style="--i:${i + 1}">${char}</span>`;
+    })
+    .join("");
+}
 
 function eventReadmore() {
   const videoCard = document.querySelector("#event-Read-more .video-card");
@@ -683,10 +692,12 @@ function eventReadmore() {
 
 // Smooth snap scrolling
 const arc = document.querySelector(".portrait-arc");
-arc.addEventListener("wheel", (e) => {
-  e.preventDefault();
-  arc.scrollLeft += e.deltaY;
-});
+if (arc) {
+  arc.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    arc.scrollLeft += e.deltaY;
+  });
+}
 
 
 
@@ -703,9 +714,12 @@ function closeEvent() {
   document.getElementById("eventModal").style.display = "none";
 }
 
-document.getElementById("eventModal").addEventListener("click", function (e) {
-  if (e.target === this) closeEvent();
-});
+const eventModalEl = document.getElementById("eventModal");
+if (eventModalEl) {
+  eventModalEl.addEventListener("click", function (e) {
+    if (e.target === this) closeEvent();
+  });
+}
 // ================= EVENTS SECTION END ================= //
 
 function changeMedia(src, type) {

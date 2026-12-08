@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goradka Village Blog Article</title>
+  <meta name="description" content="Read stories, announcements, and updates from Goradka Village in Botad District, Gujarat." />
+  <link rel="canonical" href="https://goradka.netlify.app/blog.html" />
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+
+  <meta property="og:site_name" content="Goradka Village" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Goradka Village Blog" />
+  <meta property="og:description" content="Read stories, announcements, and updates from Goradka Village." />
+  <meta property="og:image" content="https://goradka.netlify.app/img/goradka-preview.jpg" />
+  <meta property="og:url" content="https://goradka.netlify.app/blog.html" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="blog.css" />
+  <link rel="stylesheet" href="js/cms.css" />
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2e7d32" />
+  <link rel="stylesheet" href="pwa.css" />
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h2 class="logo">Goradka</h2>
+      <div class="hamburgers">
+        <label class="hamburger">
+          <input type="checkbox" id="menuToggle" aria-label="Toggle Navigation Menu" onclick="toggleMenu()" />
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </label>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="blog.html" class="active" style="color:#1f1f1f;">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="post-hero">
+    <div class="post-hero-content">
+      <span class="post-tag" id="post-hero-tag">Village Article</span>
+      <h1 class="post-title" id="post-hero-title">Loading Article...</h1>
+      <p class="post-meta" id="post-hero-meta">Goradka Village Official Blog</p>
+    </div>
+  </header>
+
+  <main class="post-container">
+    <div class="post-content" id="dynamic-blog-article">
+      <div class="cms-skeleton-row"></div>
+      <div class="cms-skeleton-row"></div>
+      <div class="cms-skeleton-row"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-section about">
+        <h2>Goradka™</h2>
+        <p>Goradka – where tradition meets progress in every corner. A peaceful community built on unity, culture, and pride.</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/goradka_nagari01?igsh=Z29pa29nMjBzdWwx" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/919574750680" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section links">
+        <h3>View all Pages</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section contact">
+        <h3>Contact</h3>
+        <p>Tushar Sutariya <br />for any type of queries</p>
+        <br />
+        <p class="created-by">❤ Created by <a href="https://tushar-sutariya.netlify.app" target="_blank" rel="noopener noreferrer">Tushar Sutariya</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script type="module" src="js/goradka-cms.bundle.js"></script>
+</body>
+</html>

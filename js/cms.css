@@ -1,0 +1,375 @@
+/* Goradka Public CMS Extensions (Preserves Existing Site Identity) */
+
+.goradka-announcement-bar {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32);
+  color: #ffffff;
+  padding: 10px 44px 10px 16px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.goradka-announcement-bar a {
+  color: #fde047;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.goradka-announcement-close {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Filter Chips (Gallery & Call Directory) */
+.cms-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 auto 22px;
+  max-width: 1000px;
+}
+
+.cms-pill-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #c8e6c9;
+  background: #ffffff;
+  color: #1b5e20;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cms-pill-btn:hover {
+  background: #e8f5e9;
+  border-color: #2e7d32;
+}
+
+.cms-pill-btn.active {
+  background: #2e7d32;
+  color: #ffffff;
+  border-color: #2e7d32;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+/* Enhanced Call Directory Items */
+.directory-item-rich {
+  background: #ffffff;
+  margin: 10px 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5ece6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.directory-item-rich:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(46, 125, 50, 0.12);
+}
+
+.directory-person-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.directory-person-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.directory-person-meta {
+  font-size: 0.84rem;
+  color: #4b5563;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.directory-cat-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: #1b5e20;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.directory-call-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.directory-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2e7d32;
+  color: #ffffff !important;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.directory-call-btn:hover {
+  background: #1b5e20;
+}
+
+.directory-call-btn.alt {
+  background: #f1f8e9;
+  color: #1b5e20 !important;
+  border: 1px solid #c8e6c9;
+}
+
+/* Loading Skeletons & States */
+.cms-state-box {
+  text-align: center;
+  padding: 28px 18px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5ece6;
+  color: #4b5563;
+  margin: 16px auto;
+  max-width: 700px;
+}
+
+.cms-skeleton-row {
+  height: 62px;
+  border-radius: 10px;
+  margin: 10px 0;
+  background: linear-gradient(90deg, #eef2ee 25%, #f7faf7 50%, #eef2ee 75%);
+  background-size: 200% 100%;
+  animation: cmsShimmer 1.4s infinite;
+}
+
+@keyframes cmsShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Public Gallery Upload Modal */
+.goradka-upload-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 10050;
+}
+
+.goradka-upload-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 540px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  padding: 26px 24px;
+  position: relative;
+  text-align: left;
+}
+
+.goradka-upload-modal h3 {
+  font-size: 1.3rem;
+  color: #1b5e20;
+  margin-bottom: 6px;
+}
+
+.goradka-upload-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #374151;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.goradka-form-field {
+  margin-bottom: 14px;
+}
+
+.goradka-form-field label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 5px;
+}
+
+.goradka-form-field input,
+.goradka-form-field select,
+.goradka-form-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+.goradka-form-field input:focus,
+.goradka-form-field select:focus,
+.goradka-form-field textarea:focus {
+  outline: none;
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+}
+
+.goradka-drop-area {
+  border: 2px dashed #a5d6a7;
+  border-radius: 12px;
+  padding: 20px 14px;
+  text-align: center;
+  background: #f9fbf9;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.goradka-drop-area:hover {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+
+.goradka-progress-track {
+  width: 100%;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.goradka-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #2e7d32;
+  transition: width 0.25s ease;
+}
+
+.goradka-submit-primary {
+  width: 100%;
+  padding: 12px 18px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.goradka-submit-primary:hover:not(:disabled) {
+  background: #1b5e20;
+}
+
+.goradka-submit-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Blog Category Pill */
+.blog-card-meta-pill {
+  display: inline-block;
+  background: #e9f5ec;
+  color: #1b5e20;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Dynamic Blog Article Content Formatting */
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 22px 0;
+  overflow-x: auto;
+  display: block;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid #d1d5db;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.post-content th {
+  background: #f1f8e9;
+  color: #1b5e20;
+}
+
+.post-content blockquote {
+  border-left: 5px solid #2e7d32;
+  background: #f1f8e9;
+  padding: 14px 20px;
+  margin: 22px 0;
+  border-radius: 0 10px 10px 0;
+  font-style: italic;
+}
+
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .directory-item-rich {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .directory-call-actions {
+    width: 100%;
+  }
+  .directory-call-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}

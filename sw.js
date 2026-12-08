@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'goradka-pwa-v1.0.4';
+const CACHE_VERSION = 'goradka-pwa-v2.0.0';
 const CACHE_NAME = `goradka-cache-${CACHE_VERSION}`;
 const OFFLINE_URL = 'offline.html';
 
@@ -94,6 +94,16 @@ self.addEventListener('fetch', (event) => {
   }
 
   const requestUrl = event.request.url;
+
+  // Never intercept or cache Admin Panel, Supabase API/Storage, Netlify Functions, or dynamic sitemaps
+  if (
+    requestUrl.includes('/admin') ||
+    requestUrl.includes('supabase.co') ||
+    requestUrl.includes('/.netlify/') ||
+    requestUrl.includes('sitemap.xml')
+  ) {
+    return;
+  }
 
   // Handle navigation requests (pages) using Network-First with Offline Fallback
   if (isNavigationRequest(event.request)) {
