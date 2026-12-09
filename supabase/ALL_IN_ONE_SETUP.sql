@@ -331,7 +331,7 @@ CREATE TABLE IF NOT EXISTS public.call_directory (
   name TEXT NOT NULL CHECK (char_length(trim(name)) > 0),
   designation TEXT,
   category TEXT NOT NULL DEFAULT 'Other Important Contacts',
-  mobile_number TEXT NOT NULL CHECK (char_length(trim(mobile_number)) >= 5),
+  mobile_number TEXT NOT NULL CHECK (char_length(trim(mobile_number)) >= 3),
   alternate_number TEXT,
   description TEXT,
   display_order INTEGER NOT NULL DEFAULT 100,
@@ -821,6 +821,10 @@ INSERT INTO public.gallery_categories (name, slug, description, display_order) V
   ('Nature & Farming', 'nature-farming', 'Green landscapes, farms, and Keri River surroundings.', 4),
   ('Development & Facilities', 'development-facilities', 'Village library, school, panchayat, and public spaces.', 5)
 ON CONFLICT (slug) DO NOTHING;
+
+-- Ensure 3-digit emergency numbers like 108 / 112 are allowed even on existing tables
+ALTER TABLE public.call_directory DROP CONSTRAINT IF EXISTS call_directory_mobile_number_check;
+ALTER TABLE public.call_directory ADD CONSTRAINT call_directory_mobile_number_check CHECK (char_length(trim(mobile_number)) >= 3);
 
 -- 4. Call Directory (Seeding existing directory contacts from script.js & contact.html)
 INSERT INTO public.call_directory (name, designation, category, mobile_number, description, display_order, is_active)

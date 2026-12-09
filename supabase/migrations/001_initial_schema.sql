@@ -331,7 +331,7 @@ CREATE TABLE IF NOT EXISTS public.call_directory (
   name TEXT NOT NULL CHECK (char_length(trim(name)) > 0),
   designation TEXT,
   category TEXT NOT NULL DEFAULT 'Other Important Contacts',
-  mobile_number TEXT NOT NULL CHECK (char_length(trim(mobile_number)) >= 5),
+  mobile_number TEXT NOT NULL CHECK (char_length(trim(mobile_number)) >= 3),
   alternate_number TEXT,
   description TEXT,
   display_order INTEGER NOT NULL DEFAULT 100,
