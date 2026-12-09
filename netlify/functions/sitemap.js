@@ -56,12 +56,11 @@ export async function handler() {
     try {
       const nowIso = encodeURIComponent(new Date().toISOString());
       const apiUrl = `${supabaseUrl}/rest/v1/blog_posts?select=slug,updated_at,published_at,legacy_path&or=(status.eq.published,and(status.eq.scheduled,published_at.lte.${nowIso}))&order=published_at.desc`;
-      const res = await fetch(apiUrl, {
-        headers: {
-          apikey: anonKey,
-          Authorization: `Bearer ${anonKey}`,
-        },
-      });
+      const headers = { apikey: anonKey };
+      if (anonKey.startsWith('eyJ')) {
+        headers.Authorization = `Bearer ${anonKey}`;
+      }
+      const res = await fetch(apiUrl, { headers });
       if (res.ok) {
         const posts = await res.json();
         for (const post of posts) {

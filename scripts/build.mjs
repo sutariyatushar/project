@@ -82,12 +82,11 @@ async function generateSitemap(destSitemapPath) {
 
   try {
     const endpoint = `${VITE_SUPABASE_URL.replace(/\/$/, '')}/rest/v1/blog_posts?select=slug,updated_at,published_at,legacy_path&status=eq.published&order=published_at.desc`;
-    const res = await fetch(endpoint, {
-      headers: {
-        apikey: VITE_SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${VITE_SUPABASE_ANON_KEY}`,
-      },
-    });
+    const headers = { apikey: VITE_SUPABASE_ANON_KEY };
+    if (VITE_SUPABASE_ANON_KEY.startsWith('eyJ')) {
+      headers.Authorization = `Bearer ${VITE_SUPABASE_ANON_KEY}`;
+    }
+    const res = await fetch(endpoint, { headers });
     if (res.ok) {
       const posts = await res.json();
       const dynamicEntries = posts
