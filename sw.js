@@ -54,8 +54,8 @@ function isStaticAsset(url) {
 
 // Helper to determine if a request is a navigation request
 function isNavigationRequest(request) {
-  return request.mode === 'navigate' || 
-         (request.method === 'GET' && request.headers.get('accept').includes('text/html'));
+  return request.mode === 'navigate' ||
+    (request.method === 'GET' && request.headers.get('accept').includes('text/html'));
 }
 
 // Installation Event: Precache core files
@@ -146,8 +146,8 @@ self.addEventListener('fetch', (event) => {
                   cache.put(event.request, networkResponse);
                 });
               }
-            }).catch(() => {/* ignore background update failures */});
-            
+            }).catch(() => {/* ignore background update failures */ });
+
             return cachedResponse;
           }
 
